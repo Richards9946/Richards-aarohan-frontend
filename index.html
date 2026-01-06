@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAROHAN 2026 | Ascend Beyond Horizons</title>
+    <meta name="description" content="Aarohan 2026 - The Annual Tech & Cultural Fest of Benedict College of Engineering and Technology.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #030712; /* gray-950 */
+            color: #f8fafc;
+        }
+
+        /* Neon Glow Utilities */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5), 0 0 20px rgba(34, 211, 238, 0.3);
+        }
+        .neon-border {
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.3);
+        }
+        
+        /* Water Bubble Effect */
+        @keyframes liquid-morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .bubble-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            box-shadow: 
+                0 0 40px rgba(8, 145, 178, 0.1),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+            /* Morphing border radius for liquid feel */
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        /* Shine effect on bubble */
+        .bubble-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-25deg);
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* NEW CINEMATIC REVEAL EFFECT */
+        .reveal {
+            opacity: 0;
+            filter: blur(12px); /* Start blurry */
+            transform: scale(0.92) translateY(40px); /* Start slightly smaller and lower */
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); /* Smooth 'ease-out' curve */
+        }
+        .reveal.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1) translateY(0);
+        }
+        
+        /* Story Section Height */
+        .story-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: center;
+            padding: 1rem;
+        }
+        
+        /* Smooth scrolling for the story */
+        .story-wrapper {
+            /* Enable snap scrolling for immersive effect */
+            scroll-snap-type: y mandatory; 
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-gray-950/80 backdrop-blur-md border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-3xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 hover:opacity-80 transition">
+                        AAROHAN
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu (Simplified) -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <!-- Home: Cyan Theme -->
+                        <a href="index.html" class="bg-cyan-500/10 border border-cyan-500/50 hover:bg-cyan-500/20 text-cyan-400 hover:scale-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 neon-border">
+                            Home
+                        </a>
+                        
+                        <!-- Events: Cyan Theme -->
+                        <a href="events.html" class="bg-cyan-500/10 border border-cyan-500/50 hover:bg-cyan-500/20 text-cyan-400 hover:scale-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 neon-border">
+                            Events
+                        </a>
+                        
+                        <!-- Programs: Cyan Theme -->
+                        <a href="programs.html" class="bg-cyan-500/10 border border-cyan-500/50 hover:bg-cyan-500/20 text-cyan-400 hover:scale-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 neon-border">
+                            Programs
+                        </a>
+                        
+                        <!-- Register: Cyan Theme -->
+                        <a href="register.html" class="bg-cyan-500/10 border border-cyan-500/50 hover:bg-cyan-500/20 text-cyan-400 hover:scale-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 neon-border">
+                            Register
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-gray-900 border-b border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium mobile-link">Home</a>
+                <a href="events.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium mobile-link">Events</a>
+                <a href="programs.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium mobile-link">Programs</a>
+                <a href="register.html" class="text-cyan-400 block px-3 py-2 rounded-md text-base font-medium mobile-link">Register Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- IMMERSIVE STORY SECTION (Replaces Hero) -->
+    <div id="home" class="story-wrapper relative bg-gray-950">
+        
+        <!-- Fixed Background Effect -->
+        <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[100px] animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-600/10 rounded-full blur-[80px]"></div>
+        </div>
+
+        <!-- Story Part 1 -->
+        <section class="story-section relative z-10">
+            <div class="bubble-container p-8 md:p-12 max-w-3xl mx-auto text-center transform hover:scale-105 transition-transform duration-700">
+                <p class="text-2xl md:text-4xl text-white font-light leading-relaxed">
+                    <span class="text-cyan-400 font-bold">Aarohan</span> was not created to be just another fest.
+                </p>
+                <div class="mt-8 text-gray-400 text-sm animate-bounce">
+                    <i data-lucide="chevron-down" class="w-6 h-6 mx-auto"></i>
+                    <span class="text-xs uppercase tracking-widest">Scroll</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Part 2 -->
+        <section class="story-section relative z-10">
+            <div class="bubble-container p-8 md:p-12 max-w-4xl mx-auto text-center reveal">
+                <p class="text-xl md:text-3xl text-gray-200 leading-loose">
+                    It began as a simple idea — that progress does not happen in isolation. It happens when <span class="text-purple-400 font-medium">curiosity</span> is given space, when ideas are challenged, and when people dare to step beyond what they already know.
+                </p>
+            </div>
+        </section>
+
+        <!-- Story Part 3 -->
+        <section class="story-section relative z-10">
+            <div class="bubble-container p-8 md:p-12 max-w-4xl mx-auto text-center reveal">
+                <p class="text-xl md:text-3xl text-gray-200 leading-loose">
+                    At <span class="text-white font-bold border-b-2 border-cyan-500/50">Benedict College of Engineering and Technology</span>, Aarohan represents that moment of ascent — the point where learning moves beyond classrooms and becomes experience.
+                </p>
+            </div>
+        </section>
+
+        <!-- Story Part 4 -->
+        <section class="story-section relative z-10">
+            <div class="bubble-container p-8 md:p-12 max-w-4xl mx-auto text-center reveal">
+                <p class="text-xl md:text-3xl text-gray-200 leading-loose">
+                    Over the years, it has grown into a meeting ground for technology, creativity, and culture. A place where <span class="text-pink-500 font-medium">innovation</span> shares the stage with expression, and discipline meets imagination.
+                </p>
+            </div>
+        </section>
+
+        <!-- Story Part 5 (Final) -->
+        <section class="story-section relative z-10">
+            <div class="bubble-container p-10 md:p-16 max-w-5xl mx-auto text-center border-cyan-500/50 neon-border reveal">
+                <h1 class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-purple-500 mb-8 pb-2">
+                    Aarohan is where ideas begin their climb.
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-300 italic mb-8">
+                    "This is not just an event you attend. It is a journey you take — to build, to perform, to compete, and to discover how far you can rise."
+                </p>
+
+                <p class="text-lg text-cyan-300 font-medium mb-12 uppercase tracking-widest">
+                    Where people feel there is something great inside.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="file:///C:/Users/RICHARDS%20JAIMES/aarohan-frontend/events.html" class="bg-cyan-500/10 border border-cyan-500/50 hover:bg-cyan-500/20 text-cyan-400 hover:scale-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] px-6 py-3 rounded-full text-base font-semibold transition-all duration-300 neon-border">
+                        Events
+                    </a>
+                    <a href="file:///C:/Users/RICHARDS%20JAIMES/aarohan-frontend/programs.html" class="bg-cyan-500/10 border border-cyan-500/50 hover:bg-cyan-500/20 text-cyan-400 hover:scale-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] px-6 py-3 rounded-full text-base font-semibold transition-all duration-300 neon-border">
+                        Programs
+                    </a>
+                    <a href="#" class="bg-cyan-500/10 border border-cyan-500/50 hover:bg-cyan-500/20 text-cyan-400 hover:scale-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] px-6 py-3 rounded-full text-base font-semibold transition-all duration-300 neon-border">
+                        Register
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Check for Lucide existence and initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            } else {
+                // Fallback attempt or retry if CDN is slow
+                console.warn('Lucide icons not loaded immediately, retrying...');
+                setTimeout(() => {
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }, 1000);
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
